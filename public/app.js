@@ -74,10 +74,18 @@
   document.querySelectorAll('[data-titulo]').forEach((e) => (e.textContent = J.titulo));
   document.querySelectorAll('h1.titulo').forEach((h) => {
     h.textContent = '';
-    [...J.titulo].forEach((letra, i) => {
-      const s = el('span', 'letra', letra === ' ' ? '\u00a0' : letra);
-      s.style.setProperty('--i', i);
-      h.append(s);
+    // Letras animadas agrupadas por palavra, para a quebra de linha nunca cortar uma palavra no meio.
+    let i = 0;
+    J.titulo.split(' ').forEach((palavra, k) => {
+      if (k) h.append(' ');
+      const p = el('span', 'palavra');
+      for (const letra of palavra) {
+        const s = el('span', 'letra', letra);
+        s.style.setProperty('--i', i++);
+        p.append(s);
+      }
+      h.append(p);
+      i++;
     });
   });
   $('#subtitulo').textContent = J.subtitulo;
@@ -136,6 +144,32 @@
     if (nome) socket.emit('entrar', { codigo, nome, token });
   };
   $('#codigo').addEventListener('keydown', (e) => e.key === 'Enter' && $('#btn-entrar').click());
+  // Convite: o link ?sala=ABCD já abre com o código preenchido, pronto para Entrar.
+  const salaDoConvite = new URLSearchParams(location.search).get('sala');
+  if (salaDoConvite && /^[A-Za-z]{4}$/.test(salaDoConvite)) {
+    $('#codigo').value = salaDoConvite.toUpperCase();
+    $('#btn-entrar').classList.remove('secundario');
+    $('#btn-entrar').textContent = `Entrar na sala ${salaDoConvite.toUpperCase()}`;
+    history.replaceState(null, '', location.pathname);
+  }
+  $('#btn-convite').onclick = async () => {
+    const link = `${location.origin}${location.pathname}?sala=${estado.codigo}`;
+    const texto = `Bora jogar Intrigas da Corte! Sala ${estado.codigo}: ${link}`;
+    try {
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) await navigator.share({ title: J.titulo, text: texto, url: link });
+      else { await navigator.clipboard.writeText(texto); toast('Convite copiado! Cole no WhatsApp.'); }
+    } catch { toast(`Mande este link: ${link}`); }
+  };
+  // Quem digitou um código e clicou em "Criar sala" na verdade queria entrar nela.
+  const criarOriginal = $('#btn-criar').onclick;
+  $('#btn-criar').onclick = () => {
+    const codigo = $('#codigo').value.trim();
+    if (codigo.length === 4) {
+      toast(`Entrando na sala ${codigo.toUpperCase()}…`);
+      return $('#btn-entrar').click();
+    }
+    criarOriginal();
+  };
   $('#btn-iniciar').onclick = () => socket.emit('iniciar');
   document.querySelectorAll('[data-sair]').forEach((b) => (b.onclick = sair));
   document.querySelectorAll('[data-abrir-guia]').forEach((b) => (b.onclick = abrirGuia));
@@ -197,12 +231,17 @@
     listaReacoes.append(b);
   }
   abrirReacoes.onclick = () => barraReacoes.classList.toggle('aberta');
-  barraReacoes.append(listaReacoes, abrirReacoes);
+  barraReacoes.append(abrirReacoes, listaReacoes);
+  $('.barra-botoes').prepend(barraReacoes);
+  document.addEventListener('click', (e) => !e.target.closest('#reacoes') && barraReacoes.classList.remove('aberta'));
   document.addEventListener('keydown', (e) => {
     if (!estado || estado.fase === 'lobby' || /input|select|textarea/i.test(e.target.tagName)) return;
     const n = Number(e.key);
     if (e.altKey && n >= 1 && n <= REACOES.length) socket.emit('reacao', { reacao: REACOES[n - 1] });
   });
+
+  $('#btn-cronica').onclick = () => $('#log').classList.toggle('aberto');
+  $('#log').addEventListener('click', (e) => e.target.closest('.fechar-log') && $('#log').classList.remove('aberto'));
 
   let confirmarSaida = null;
   $('#btn-sair-jogo').onclick = () => {
@@ -277,7 +316,7 @@
     const lista = $('#lobby-jogadores');
     lista.replaceChildren();
     for (const j of estado.jogadores) {
-      const li = el('li', j.id === estado.anfitriao ? 'anfitriao' : j.bot ? 'bot' : '', j.nome);
+      const li = el('li', j.id === estado.anfitriao ? 'anfitriao' : j.bot ? 'bot' : '', j.nome + (j.conectado ? '' : ' (saiu do app, aguardando voltar…)'));
       if (j.id === estado.eu) li.append(el('small', null, ' (você)'));
       lista.append(li);
     }
@@ -890,10 +929,6 @@
     const precisoEscolher = (e) => !!e.opcoes || (e.fase === 'perda' && e.perda?.jogador === e.eu)
       || (e.fase === 'duelo' && e.pendente?.alvo === e.eu);
     if (precisoEscolher(depois) && !precisoEscolher(antes)) setTimeout(() => som('atencao'), 200);
-    // No celular as ações ficam abaixo das cartas: rola até elas quando é preciso decidir.
-    if ((minhaVezAgora || (depois.opcoes && !antes.opcoes)) && matchMedia('(max-width: 600px)').matches) {
-      setTimeout(() => $('#painel')?.scrollIntoView({ behavior: 'smooth', block: 'end' }), 400);
-    }
   }
 
   function animarDiferencas(antes, depois) {

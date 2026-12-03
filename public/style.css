@@ -722,3 +722,178 @@ body:not([data-tela="jogo"]) .reacoes { display: none; }
   .vs-lado { padding: 0 10px; }
   .destino { width: 180px; height: 260px; }
 }
+
+h1.titulo .palavra { display: inline-block; white-space: nowrap; }
+@media (max-width: 600px) { .titulo { font-size: clamp(1.9rem, 10.5vw, 2.6rem); letter-spacing: .03em; line-height: 1.15; text-align: center; } }
+
+/* ---------- Mesa sem rolagem: tudo cabe na altura da tela ---------- */
+body[data-tela="jogo"] { overflow: hidden; }
+#tela-jogo {
+  height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; box-sizing: border-box;
+  grid-template-rows: auto auto auto auto auto minmax(0, 1fr);
+  --carta-l: clamp(38px, 8vh, 74px); --carta-g: clamp(56px, 13.5vh, 116px);
+}
+#tela-jogo > * { min-width: 0; }
+#log { position: static; max-height: none; height: 100%; box-sizing: border-box; overflow: hidden; }
+#log-lista { flex: 1; min-height: 0; }
+#log h3 { display: flex; justify-content: space-between; align-items: center; }
+.fechar-log, #btn-cronica { display: none; }
+#painel { min-height: 0; overflow: hidden; justify-content: flex-start; }
+#centro { min-height: 0; gap: 18px; }
+#tesouro { transform: scale(.85); }
+.jogador { gap: 4px; padding: 6px 10px; }
+.botao-acao { padding: 6px 4px; }
+.icone-acao { width: clamp(26px, 5vh, 42px); height: clamp(26px, 5vh, 42px); }
+
+/* Notebook baixo (até ~700px de altura útil) */
+@media (max-height: 700px) and (min-width: 901px) {
+  #tela-jogo { gap: 8px; padding: 8px 12px; }
+  #centro { min-height: 0; }
+  #tesouro { transform: scale(.7); margin: -14px -10px; }
+  #baralho img { width: 52px; }
+  #anuncio { padding: 8px 14px; }
+  .sub-acao { font-size: .7rem; }
+}
+
+/* Celular e tablet: uma coluna, crônica num botão */
+@media (max-width: 900px) {
+  #tela-jogo {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'barra' 'oponentes' 'centro' 'crono' 'minha' 'painel';
+    padding: 6px 8px; gap: 6px;
+  }
+  #btn-cronica, .fechar-log { display: inline-block; }
+  #log { display: none; }
+  #log.aberto {
+    display: flex; position: fixed; inset: 56px 10px 70px; z-index: 26; height: auto;
+    background: rgba(18, 5, 7, .97); box-shadow: 0 10px 40px rgba(0, 0, 0, .8);
+  }
+  .barra { margin-top: 0; padding-right: 150px; min-height: 30px; flex-wrap: wrap; gap: 4px; font-size: .8rem; }
+  .barra .marca { display: none; }
+  .barra-botoes button { padding: 3px 7px; font-size: .7rem; }
+  body[data-tela="jogo"] #controles-audio { top: 6px; right: 8px; bottom: auto; }
+  #painel { position: static; padding: 0; background: none; }
+}
+@media (max-width: 600px) {
+  .barra { padding-right: 0; padding-top: 30px; }
+  #tela-jogo { --carta-l: clamp(26px, 4.6vh, 44px); --carta-g: clamp(48px, 9.5vh, 80px); }
+  #oponentes { gap: 4px; }
+  #oponentes .jogador { flex: 1 1 calc(33% - 4px); max-width: calc(50% - 2px); padding: 4px; gap: 2px; }
+  #oponentes .jogador-topo { font-size: .72rem; }
+  #oponentes .ouro { font-size: .85rem; }
+  #oponentes .carta-nome { display: none; }
+  #centro { gap: 6px; flex-wrap: nowrap; }
+  #tesouro { display: none; }
+  #baralho img { width: 34px; }
+  #baralho::after { display: none; }
+  #anuncio { flex: 1 1 auto; min-width: 0; padding: 6px 10px; font-size: .85rem; gap: 8px; }
+  #anuncio .anuncio-icone { width: 30px; height: 30px; }
+  #minha-area .jogador { flex-direction: row; justify-content: center; gap: 10px; padding: 4px 8px; }
+  .grade-acoes { gap: 4px; }
+  .botao-acao { padding: 4px 2px; }
+  .sub-acao { display: none; }
+  #painel .dica { font-size: .8rem; margin: 0; }
+  .linha-respostas { gap: 6px; }
+  .linha-respostas button { padding: 6px 8px; font-size: .78rem; }
+  #cronometro-texto { top: -16px; font-size: .7rem; }
+}
+/* Sua área deitada (nome | cartas | moedas) e ações numa faixa: sobra altura para tudo */
+#minha-area .jogador { flex-direction: row; align-items: center; gap: 14px; padding: 6px 14px; }
+#minha-area .jogador-topo { flex-direction: column; }
+.grade-acoes { grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); width: min(1040px, 100%); gap: 6px; }
+#tela-jogo { --carta-g: clamp(52px, 11vh, 110px); }
+#painel { gap: 6px; }
+#painel .dica { margin: 0; }
+@media (max-width: 600px) {
+  .grade-acoes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #tela-jogo { --carta-g: clamp(44px, 8.5vh, 76px); }
+}
+/* Reações na barra do topo, lista abrindo para baixo */
+.reacoes { position: relative; left: auto; bottom: auto; z-index: 27; }
+.reacoes .reacao-botao { font-size: 1rem; padding: 2px 6px; }
+.reacoes-lista { position: absolute; top: calc(100% + 6px); right: 0; width: 190px; }
+.reacoes-lista .reacao-botao { font-size: 1.35rem; padding: 5px 7px; }
+@media (max-height: 700px) and (min-width: 901px) {
+  #tela-jogo { gap: 6px; padding: 6px 12px; }
+  #baralho img { width: 44px; }
+  #centro { gap: 12px; }
+  .jogador { padding: 4px 8px; }
+}
+@media (max-height: 600px) and (min-width: 901px) {
+  .sub-acao { display: none; }
+  #tela-jogo { --carta-l: clamp(34px, 7vh, 60px); }
+}
+@media (min-width: 901px) { #log { padding-bottom: 46px; } }
+@media (max-width: 600px) {
+  .rotulo-longo { display: none; }
+  .barra { padding-top: 0; padding-right: 128px; min-height: 30px; align-items: center; }
+  body[data-tela="jogo"] #controles-audio { top: 6px; right: 6px; }
+  body[data-tela="jogo"] #controles-audio button { padding: 3px 6px; font-size: .7rem; }
+  #tela-jogo { --carta-l: clamp(28px, 5.6vh, 48px); --carta-g: clamp(48px, 11vh, 100px); }
+}
+@media (max-width: 600px) { .barra { padding-right: 146px; } }
+@media (max-width: 600px) {
+  #oponentes .invest { font-size: .62rem; line-height: 1; }
+  #oponentes .aviso-traicao { font-size: .55rem; }
+}
+@media (max-width: 600px) and (max-height: 800px) {
+  #tela-jogo { --carta-l: clamp(26px, 5vh, 44px); --carta-g: clamp(44px, 9vh, 90px); gap: 4px; }
+  .icone-acao { width: 22px; height: 22px; }
+  .botao-acao { padding: 3px 2px; gap: 0; }
+  .nome-acao { font-size: .64rem; }
+  #painel .dica { font-size: .72rem; }
+  #anuncio { padding: 4px 8px; }
+  #baralho img { width: 28px; }
+}
+
+/* ---------- A mesa: veludo vinho com borda de madeira e friso dourado ---------- */
+#tela-jogo::before {
+  content: ''; grid-column: 1; grid-row: 2 / 6; z-index: 0; pointer-events: none;
+  border-radius: 120px / 90px; margin: 0 4px;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(255, 220, 160, .10), transparent 60%),
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, .015) 0 2px, transparent 2px 5px),
+    radial-gradient(ellipse at center, #5a1826 0%, #3d0f19 55%, #24070d 100%);
+  border: 10px solid #5a3a1c;
+  box-shadow: 0 0 0 2px #d4af37, inset 0 0 0 2px rgba(212, 175, 55, .5), inset 0 0 60px rgba(0, 0, 0, .65), 0 18px 40px rgba(0, 0, 0, .7);
+}
+#oponentes, #centro, #cronometro, #minha-area { position: relative; z-index: 1; }
+#oponentes { padding: 14px 40px 0; }
+#minha-area { padding-bottom: 12px; }
+#cronometro { margin: 0 18%; height: 6px; }
+#centro { justify-content: center; }
+#tesouro::before { opacity: .5; }
+#oponentes .jogador { min-width: 0; background: linear-gradient(rgba(30, 8, 12, .85), rgba(14, 3, 6, .9)); }
+#minha-area .jogador { background: linear-gradient(rgba(40, 12, 16, .9), rgba(16, 4, 8, .92)); }
+
+@media (min-width: 901px) {
+  #tela-jogo { --carta-l: clamp(40px, 9vh, 70px); --carta-g: clamp(60px, 14vh, 120px); }
+  #oponentes .jogador { padding: 6px 12px; }
+  #anuncio { min-width: 380px; }
+  .grade-acoes { grid-template-columns: repeat(9, minmax(0, 1fr)); width: min(1100px, 100%); }
+  .botao-acao { padding: 6px 4px; }
+  .icone-acao { width: clamp(24px, 4.5vh, 40px); height: clamp(24px, 4.5vh, 40px); }
+}
+@media (min-width: 901px) and (max-height: 780px) { .sub-acao { display: none; } }
+@media (max-width: 900px) {
+  #tela-jogo::before { border-radius: 40px / 34px; border-width: 6px; margin: 0; }
+  #oponentes { padding: 8px 8px 0; }
+  #minha-area { padding-bottom: 6px; }
+  #cronometro { margin: 0 10%; }
+}
+@media (min-width: 901px) {
+  #oponentes { flex-wrap: nowrap; padding: 12px 28px 0; gap: 8px; }
+  #oponentes .jogador { flex: 0 1 auto; padding: 5px 8px; }
+  #oponentes .jogador-topo { gap: 4px; font-size: .92rem; white-space: nowrap; }
+  #oponentes .selo.bot { font-size: .6rem; }
+  #oponentes .invest { font-size: .7rem; }
+}
+@media (min-width: 901px) {
+  .nome-acao { white-space: nowrap; font-size: .78rem; }
+  #tela-jogo { --carta-g: clamp(58px, 12.5vh, 120px); }
+}
+@media (min-width: 901px) and (max-height: 620px) { #minha-area .jogador { padding: 4px 12px; } #oponentes { padding-top: 10px; } }
+@media (max-width: 600px) {
+  #tela-inicio, #tela-lobby { padding-top: 44px; }
+  #tela-inicio .painel { gap: 8px; }
+}

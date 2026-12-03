@@ -724,7 +724,10 @@ function escolherTroca(s, j, indice) {
 function iniciar(s, j) {
   if (s.fase !== 'lobby') return 'A partida já começou.';
   if (s.anfitriao !== j.id) return 'Só quem criou a sala pode começar.';
-  if (s.jogadores.length < 2) return 'Precisa de pelo menos 2 jogadores.';
+  const offline = s.jogadores.filter((x) => !x.bot && !x.socketId && x.id !== j.id);
+  if (s.jogadores.length - offline.length < 2) return 'Precisa de pelo menos 2 jogadores conectados.';
+  for (const x of offline) clearTimeout(x.timerSaida);
+  s.jogadores = s.jogadores.filter((x) => !offline.includes(x));
   const baralho = s.config.ativos.flatMap((p) => Array(copias(s, p)).fill(p));
   const necessario = s.jogadores.length * s.config.cartasPorJogador + 1;
   if (baralho.length < necessario) {
@@ -839,13 +842,15 @@ io.on('connection', (socket) => {
       j.token = null;
       registrar(s, `{j:${j.id}} deixou a corte; um bot assume o lugar.`);
     } else if (s.fase === 'lobby') {
+      // No celular, sair do navegador (ex.: para mandar o código no WhatsApp) derruba a conexão.
+      // A vaga fica guardada por 10 minutos para a pessoa voltar para a MESMA sala.
       clearTimeout(j.timerSaida);
       j.timerSaida = setTimeout(() => {
         if (j.socketId || s.fase !== 'lobby' || !salas.has(s.codigo)) return;
         s.jogadores = s.jogadores.filter((x) => x !== j);
         ajustarSala(s);
         if (salas.has(s.codigo)) emitir(s);
-      }, 20000);
+      }, 10 * 60 * 1000);
     }
     ajustarSala(s);
     if (!salas.has(s.codigo)) return;

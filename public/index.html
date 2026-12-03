@@ -42,7 +42,7 @@
       <div class="ou">ou jogue online com amigos</div>
       <button id="btn-criar">Criar sala</button>
       <div class="ou">ou entre numa sala</div>
-      <label>Código da sala <input id="codigo" maxlength="4" autocomplete="off"></label>
+      <label>Código da sala <input id="codigo" maxlength="4" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="ABCD"></label>
       <button id="btn-entrar" class="secundario">Entrar</button>
     </div>
     <button class="link" data-abrir-guia>Ver as cartas e as regras</button>
@@ -53,7 +53,8 @@
     <h1 class="titulo pequeno" data-titulo></h1>
     <div class="painel">
       <h2>Sala <span id="lobby-codigo" class="codigo"></span></h2>
-      <p>Mande o código para os amigos entrarem (2 a 6 jogadores).</p>
+      <p>Mande o código ou o convite para os amigos entrarem (2 a 6 jogadores).</p>
+      <button id="btn-convite" class="secundario">📋 Copiar convite</button>
       <ul id="lobby-jogadores"></ul>
       <div id="lobby-config"></div>
       <div id="lobby-bots" class="linha-bots">
@@ -73,7 +74,8 @@
       <span class="marca" data-titulo></span>
       <span>Sala <b id="jogo-codigo"></b></span>
       <span class="barra-botoes">
-        <button class="secundario pequeno" data-abrir-guia>Cartas e regras</button>
+        <button id="btn-cronica" class="secundario pequeno" title="Ver o que aconteceu na partida">📜<span class="rotulo-longo"> Crônica</span></button>
+        <button class="secundario pequeno" data-abrir-guia title="Cartas e regras">📖<span class="rotulo-longo"> Cartas e regras</span></button>
         <button id="btn-sair-jogo" class="secundario pequeno" title="Sair da partida (um bot assume seu lugar)">Sair</button>
       </span>
     </header>
@@ -92,7 +94,7 @@
     <div id="cronometro"><div id="cronometro-barra"></div><span id="cronometro-texto"></span></div>
     <div id="minha-area"></div>
     <div id="painel"></div>
-    <aside id="log"><h3>Crônica</h3><ol id="log-lista" role="log" aria-live="polite" aria-label="Crônica da partida"></ol></aside>
+    <aside id="log"><h3>Crônica <button class="fechar-log secundario pequeno" aria-label="Fechar a crônica">✕</button></h3><ol id="log-lista" role="log" aria-live="polite" aria-label="Crônica da partida"></ol></aside>
   </section>
 
   <div id="modal" class="oculto"><div id="modal-caixa" role="dialog" aria-modal="true"></div></div>
