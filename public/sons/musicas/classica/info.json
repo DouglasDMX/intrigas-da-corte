@@ -1,0 +1,20 @@
+{
+  "id": "classica",
+  "nome": "Clássica",
+  "descricao": "Menu: dança em Ré dórico (6/8) com marimba, flauta e sinos. Tabuleiro: música de mistério, mais lenta, com órgão suave, flauta grave, charamela e sinos.",
+  "inicioLoop": {
+    "menu": 1.7999999999999998,
+    "mesa": 3.12,
+    "tensao": 3.12
+  },
+  "ganhos": {
+    "menu": 1,
+    "mesa": 1,
+    "tensao": 1
+  },
+  "duracao": {
+    "menu": 45,
+    "mesa": 65.52,
+    "tensao": 65.52
+  }
+}

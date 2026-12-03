@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0609"/><stop offset="1" stop-color="#0a0204"/></linearGradient></defs>
+  <path fill="#14050a" opacity=".7" d="M0 300 V230 L80 200 L160 225 L260 190 L380 215 L470 185 L560 210 L700 180 L820 210 L930 190 L1040 220 L1200 195 V300Z"/>
+  <path fill="url(#g)" d="M300 300 V170 H330 V150 H345 V170 H370 V150 H385 V170 H410 V110 L430 80 L450 110 V170 H480 V140 H495 V125 H510 V140 H525 V125 H540 V140 H555 V170 H590 V60 H605 V45 H620 V60 H635 V45 H650 V60 H665 V170 H700 V140 H715 V125 H730 V140 H745 V125 H760 V140 H775 V170 H800 V110 L820 80 L840 110 V170 H865 V150 H880 V170 H905 V150 H920 V170 H950 V300Z"/>
+  <g fill="#f1b24a" opacity=".85">
+    <rect x="622" y="90" width="8" height="14" rx="4"/><rect x="426" y="125" width="7" height="12" rx="3"/><rect x="816" y="125" width="7" height="12" rx="3"/>
+    <rect x="520" y="185" width="6" height="10" rx="3"/><rect x="740" y="190" width="6" height="10" rx="3"/>
+  </g>
+  <path fill="#0a0204" d="M612 300 V245 a16 16 0 0 1 32 0 V300Z"/>
+  <path d="M627 45 V20 L660 28 L627 36" fill="#7a1f2b"/>
+</svg>

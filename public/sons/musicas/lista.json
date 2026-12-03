@@ -1,0 +1,17 @@
+[
+  {
+    "id": "cantiga",
+    "nome": "Cantiga do Reino",
+    "descricao": "Virelai em Ré dórico (3/4) no estilo das Cantigas de Santa Maria: flauta, charamela no refrão, sinos, madeira, órgão em quintas e percussão leve."
+  },
+  {
+    "id": "classica",
+    "nome": "Clássica",
+    "descricao": "Menu: dança em Ré dórico (6/8) com marimba, flauta e sinos. Tabuleiro: música de mistério, mais lenta, com órgão suave, flauta grave, charamela e sinos."
+  },
+  {
+    "id": "estampie",
+    "nome": "Estampie da Corte",
+    "descricao": "Estampie em Sol mixolídio e Ré dórico (6/8), puncta com ouvert/clos: flauta, charamela, madeira, órgão, tambor e pandeiro."
+  }
+]

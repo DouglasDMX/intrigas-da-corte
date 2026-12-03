@@ -1,0 +1,21 @@
+{
+  "name": "intrigas-da-corte",
+  "version": "1.0.0",
+  "description": "Jogo de blefe online com tema de corte medieval",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "musica": "node ferramentas/gerar-musica.js",
+    "analisar": "node ferramentas/analisar-musica.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

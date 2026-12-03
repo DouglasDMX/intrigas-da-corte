@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Intrigas da Corte</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=EB+Garamond:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="config/jogo.js"></script>
+</head>
+<body>
+  <canvas id="ambiente" aria-hidden="true"></canvas>
+  <div id="cenario" aria-hidden="true">
+    <img src="img/castelo.svg" class="castelo" alt="">
+    <div class="nevoa n1"></div><div class="nevoa n2"></div>
+    <div class="tocha esquerda"><div class="chama"></div><div class="haste"></div></div>
+    <div class="tocha direita"><div class="chama"></div><div class="haste"></div></div>
+    <div class="vinheta"></div>
+  </div>
+  <div id="controles-audio">
+    <button class="secundario pequeno" id="btn-musica" title="Ligar/desligar música"></button>
+    <button class="secundario pequeno" id="btn-som" title="Ligar/desligar sons"></button>
+  </div>
+  <section id="tela-inicio" class="tela">
+    <h1 class="titulo" data-titulo></h1>
+    <p class="subtitulo" id="subtitulo"></p>
+    <div class="painel">
+      <label>Seu nome <input id="nome" maxlength="16" autocomplete="nickname"></label>
+      <div class="solo">
+        <label>Contra a máquina
+          <select id="qtd-bots">
+            <option value="1">1 adversário</option>
+            <option value="2">2 adversários</option>
+            <option value="3" selected>3 adversários</option>
+            <option value="4">4 adversários</option>
+            <option value="5">5 adversários</option>
+          </select>
+        </label>
+        <button id="btn-solo">Jogar contra a máquina</button>
+      </div>
+      <div class="ou">ou jogue online com amigos</div>
+      <button id="btn-criar">Criar sala</button>
+      <div class="ou">ou entre numa sala</div>
+      <label>Código da sala <input id="codigo" maxlength="4" autocomplete="off"></label>
+      <button id="btn-entrar" class="secundario">Entrar</button>
+    </div>
+    <button class="link" data-abrir-guia>Ver as cartas e as regras</button>
+    <a class="link link-musica" href="ouvir.html">🎼 Escolher a música</a>
+  </section>
+
+  <section id="tela-lobby" class="tela oculto">
+    <h1 class="titulo pequeno" data-titulo></h1>
+    <div class="painel">
+      <h2>Sala <span id="lobby-codigo" class="codigo"></span></h2>
+      <p>Mande o código para os amigos entrarem (2 a 6 jogadores).</p>
+      <ul id="lobby-jogadores"></ul>
+      <div id="lobby-config"></div>
+      <div id="lobby-bots" class="linha-bots">
+        <button id="btn-add-bot" class="secundario">+ Adicionar bot</button>
+        <button id="btn-rem-bot" class="secundario">− Remover bot</button>
+      </div>
+      <button id="btn-iniciar">Começar partida</button>
+      <p id="lobby-aviso" class="aviso"></p>
+      <button class="secundario" data-sair>Sair da sala</button>
+    </div>
+    <button class="link" data-abrir-guia>Ver as cartas e as regras</button>
+  </section>
+
+  <section id="tela-jogo" class="tela oculto">
+    <div id="reacoes" class="reacoes"></div>
+    <header class="barra">
+      <span class="marca" data-titulo></span>
+      <span>Sala <b id="jogo-codigo"></b></span>
+      <span class="barra-botoes">
+        <button class="secundario pequeno" data-abrir-guia>Cartas e regras</button>
+        <button id="btn-sair-jogo" class="secundario pequeno" title="Sair da partida (um bot assume seu lugar)">Sair</button>
+      </span>
+    </header>
+    <div id="oponentes"></div>
+    <div id="centro">
+      <div id="tesouro" title="Tesouro do reino">
+        <div id="tesouro-pilha"></div>
+        <span class="rotulo">Tesouro</span>
+      </div>
+      <div id="baralho" title="Baralho">
+        <img id="baralho-img" alt="Baralho">
+        <span id="baralho-qtd"></span>
+      </div>
+      <div id="anuncio" role="status" aria-live="polite"></div>
+    </div>
+    <div id="cronometro"><div id="cronometro-barra"></div><span id="cronometro-texto"></span></div>
+    <div id="minha-area"></div>
+    <div id="painel"></div>
+    <aside id="log"><h3>Crônica</h3><ol id="log-lista" role="log" aria-live="polite" aria-label="Crônica da partida"></ol></aside>
+  </section>
+
+  <div id="modal" class="oculto"><div id="modal-caixa" role="dialog" aria-modal="true"></div></div>
+  <div id="guia" class="oculto"><div id="guia-caixa" role="dialog" aria-modal="true" aria-label="Cartas e regras"></div></div>
+  <div id="cortinas" aria-hidden="true"><div class="cortina esq"></div><div class="cortina dir"></div><div class="sanefa"></div></div>
+  <div id="efeitos" aria-hidden="true"></div>
+  <div id="toast" role="status" aria-live="assertive"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="sons.js"></script>
+  <script src="efeitos.js"></script>
+  <script src="cinema.js"></script>
+  <script src="ambiente.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

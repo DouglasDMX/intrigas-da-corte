@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 280">
+  <defs>
+    <linearGradient id="f-cavaleiro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f5f94"/><stop offset="1" stop-color="#0f2236"/></linearGradient>
+    <radialGradient id="l-cavaleiro" cx=".5" cy=".42" r=".55"><stop offset="0" stop-color="#fff6d5" stop-opacity=".45"/><stop offset="1" stop-color="#fff6d5" stop-opacity="0"/></radialGradient>
+    <pattern id="p-cavaleiro" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M10 0 L20 10 L10 20 L0 10Z" fill="none" stroke="#000" stroke-opacity=".12"/></pattern>
+  </defs>
+  <rect width="200" height="280" rx="14" fill="#1f130a"/>
+  <rect x="6" y="6" width="188" height="268" rx="10" fill="url(#f-cavaleiro)" stroke="#d4af37" stroke-width="3"/>
+  <rect x="6" y="6" width="188" height="268" rx="10" fill="url(#p-cavaleiro)"/>
+  <rect x="14" y="14" width="172" height="252" rx="6" fill="none" stroke="#d4af37" stroke-opacity=".6"/>
+  <g fill="#d4af37"><path d="M24 24l6-8 6 8-6 8z"/><path d="M164 24l6-8 6 8-6 8z"/><path d="M24 256l6-8 6 8-6 8z"/><path d="M164 256l6-8 6 8-6 8z"/></g>
+  <ellipse cx="100" cy="118" rx="84" ry="92" fill="url(#l-cavaleiro)"/>
+  <g transform="translate(100 118)" stroke-linejoin="round">
+    <rect x="-5" y="-66" width="10" height="148" fill="#dfe6ea" stroke="#546e7a" stroke-width="2"/>
+    <path d="M-5 82 L0 94 L5 82Z" fill="#dfe6ea" stroke="#546e7a" stroke-width="2"/>
+    <rect x="-34" y="-70" width="68" height="10" rx="4" fill="#d4af37" stroke="#7a5a12" stroke-width="2"/>
+    <rect x="-5" y="-92" width="10" height="22" fill="#6b3f1d"/>
+    <circle cx="0" cy="-96" r="8" fill="#d4af37" stroke="#7a5a12" stroke-width="2"/>
+    <path d="M-46 -42 H46 V2 C46 34 22 52 0 62 C-22 52 -46 34 -46 2 Z" fill="#b71c1c" stroke="#d4af37" stroke-width="5"/>
+    <path d="M0 -38 V56 M-42 -2 H42" stroke="#f5f0e1" stroke-width="10"/>
+  </g>
+</svg>

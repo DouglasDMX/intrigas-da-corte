@@ -1,0 +1,12 @@
+# Publicação no Render (plano gratuito). Em render.com: New > Blueprint > escolher este repositório.
+services:
+  - type: web
+    name: intrigas-da-corte
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"

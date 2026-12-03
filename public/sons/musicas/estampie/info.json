@@ -1,0 +1,20 @@
+{
+  "id": "estampie",
+  "nome": "Estampie da Corte",
+  "descricao": "Estampie em Sol mixolídio e Ré dórico (6/8), puncta com ouvert/clos: flauta, charamela, madeira, órgão, tambor e pandeiro.",
+  "inicioLoop": {
+    "menu": 1.92,
+    "mesa": 2.88,
+    "tensao": 2.88
+  },
+  "ganhos": {
+    "menu": 1,
+    "mesa": 1,
+    "tensao": 1
+  },
+  "duracao": {
+    "menu": 48,
+    "mesa": 72,
+    "tensao": 72
+  }
+}

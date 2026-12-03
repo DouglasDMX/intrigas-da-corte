@@ -1,0 +1,20 @@
+{
+  "id": "cantiga",
+  "nome": "Cantiga do Reino",
+  "descricao": "Virelai em Ré dórico (3/4) no estilo das Cantigas de Santa Maria: flauta, charamela no refrão, sinos, madeira, órgão em quintas e percussão leve.",
+  "inicioLoop": {
+    "menu": 1.92,
+    "mesa": 3,
+    "tensao": 3
+  },
+  "ganhos": {
+    "menu": 1,
+    "mesa": 1,
+    "tensao": 1
+  },
+  "duracao": {
+    "menu": 48,
+    "mesa": 75,
+    "tensao": 75
+  }
+}

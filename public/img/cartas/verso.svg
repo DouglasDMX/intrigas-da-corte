@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 280">
+  <defs>
+    <linearGradient id="vf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a1220"/><stop offset="1" stop-color="#14050a"/></linearGradient>
+    <pattern id="vp" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M11 0 L22 11 L11 22 L0 11Z" fill="none" stroke="#d4af37" stroke-opacity=".28"/><circle cx="11" cy="11" r="1.6" fill="#d4af37" fill-opacity=".4"/></pattern>
+  </defs>
+  <rect width="200" height="280" rx="14" fill="#1f130a"/>
+  <rect x="6" y="6" width="188" height="268" rx="10" fill="url(#vf)" stroke="#d4af37" stroke-width="3"/>
+  <rect x="14" y="14" width="172" height="252" rx="6" fill="url(#vp)" stroke="#d4af37" stroke-opacity=".6"/>
+  <circle cx="100" cy="140" r="52" fill="#2a0b14" stroke="#d4af37" stroke-width="4"/>
+  <circle cx="100" cy="140" r="44" fill="none" stroke="#d4af37" stroke-opacity=".5"/>
+  <g fill="#d4af37" stroke="#7a5a12" stroke-width="1.5">
+    <path d="M70 168 V128 H78 V120 H86 V128 H94 V112 H90 V104 H98 V96 H102 V104 H110 V112 H106 V128 H114 V120 H122 V128 H130 V168 Z"/>
+  </g>
+  <path d="M95 168 V152 a5 5 0 0 1 10 0 V168Z" fill="#2a0b14"/>
+  <path d="M100 96 V80 L114 85 L100 90" fill="#c0392b" stroke="#7a5a12"/>
+</svg>
