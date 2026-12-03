@@ -1,7 +1,6 @@
 // Música "Cantiga do Reino": no estilo das Cantigas de Santa Maria (virelai: refrão, estrofe, refrão),
 // em Ré dórico, 3/4. Flauta na melodia por graus conjuntos, charamela em heterofonia no refrão,
 // sinos nos fins de frase, madeira em baixo curto e arpejo leve, órgão discreto em quintas.
-// Formato de uma música do jogo: veja .claude/skills/musica-medieval/SKILL.md.
 const L = require('./_instrumentos');
 const { midi, variar } = L;
 

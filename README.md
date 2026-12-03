@@ -78,8 +78,6 @@ que entra por cima da mesa nos momentos de perigo). Os instrumentos, todos sem c
 - **Para escolher pelo ouvido**, abra `http://localhost:3000/ouvir.html` (ou clique em "🎼 Escolher a música"
   na tela inicial) e clique em "Usar esta". A padrão é `musicaEscolhida` em `public/config/jogo.js`.
 
-Para compor ou ajustar com o Claude Code, peça, por exemplo, "ajusta a melodia da mesa" ou "cria uma música
-nova mais sombria": a skill `musica-medieval` (em `.claude/skills/`) tem as regras e o passo a passo.
 As vozes dos personagens podem ser desligadas com `vozes: false` em `public/config/jogo.js`.
 
 ## Dificuldade dos bots e fim de partida

@@ -1,7 +1,6 @@
 // Música "Estampie da Corte": estampie em Sol mixolídio (puncta centrados em Sol e em Ré dórico), 6/8.
 // Cada punctum: corpo + ouvert (final aberto, em Lá) + corpo repetido + clos (final fechado, em Sol).
 // Ouvert e clos são os mesmos para todos os puncta, como nas estampies do séc. XIII.
-// Formato de uma música do jogo: veja .claude/skills/musica-medieval/SKILL.md.
 const L = require('./_instrumentos');
 const { midi, variar } = L;
 

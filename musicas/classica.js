@@ -1,5 +1,4 @@
 // Música "Clássica": dança em Ré dórico, 6/8, com marimba de madeira, flauta e sinos.
-// Formato de uma música do jogo: veja .claude/skills/musica-medieval/SKILL.md.
 const L = require('./_instrumentos');
 const { midi, variar } = L;
 const Misterio = require('./_mesa-misterio');
